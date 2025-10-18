@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galaxy Games 🎮</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Galaxy Games</h1>
+    <nav>
+      <button onclick="mostrarSeccion('inicio')">Inicio</button>
+      <button onclick="mostrarSeccion('juegos')">Juegos</button>
+      <button onclick="mostrarSeccion('noticias')">Noticias</button>
+      <button onclick="mostrarSeccion('contacto')">Contacto</button>
+    </nav>
+  </header>
+
+  <!-- Sección Inicio -->
+  <section id="inicio" class="seccion activa">
+    <h2>Explora el universo gamer</h2>
+    <p>Descubre los mejores títulos, reseñas y lanzamientos más esperados del año.</p>
+    <button id="explorar">🎮 Explorar juegos</button>
+  </section>
+
+  <!-- Sección Juegos -->
+  <section id="juegos" class="seccion">
+    <h3>Juegos destacados</h3>
+    <div class="cards">
+      <div class="card">
+        <img src="https://i.imgur.com/3kLkNwZ.jpg" alt="CyberHero">
+        <h4>CyberHero 2077</h4>
+      </div>
+      <div class="card">
+        <img src="https://i.imgur.com/gfRz3pS.jpg" alt="BattleZone">
+        <h4>BattleZone</h4>
+      </div>
+      <div class="card">
+        <img src="https://i.imgur.com/Vb0M2Fv.jpg" alt="Mystic Quest">
+        <h4>Mystic Quest</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Noticias -->
+  <section id="noticias" class="seccion">
+    <h3>Últimas noticias gamer 🕹️</h3>
+    <ul>
+      <li>🎯 Próximamente llega la actualización 2.0 de CyberHero.</li>
+      <li>🔥 BattleZone será gratuito durante el fin de semana.</li>
+      <li>🧩 Mystic Quest lanza un nuevo modo cooperativo.</li>
+    </ul>
+  </section>
+
+  <!-- Sección Contacto -->
+  <section id="contacto" class="seccion">
+    <h3>Contáctanos</h3>
+    <form onsubmit="enviarFormulario(event)">
+      <input type="text" placeholder="Tu nombre" required>
+      <input type="email" placeholder="Correo electrónico" required>
+      <textarea placeholder="Mensaje..." required></textarea>
+      <button type="submit">Enviar mensaje</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Galaxy Games | Diseñado por [JOSE ALEXANDER]</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  background: radial-gradient(circle at top, #0b0b2b, #1a1a40);
+  scroll-behavior: smooth;
+}
+
+/* Encabezado */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111133;
+  padding: 15px 40px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+}
+
+header h1 {
+  font-size: 24px;
+  color: #00ffff;
+}
+
+nav button {
+  background: none;
+  border: none;
+  color: #fff;
+  margin-left: 20px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+nav button:hover {
+  color: #00ffff;
+  transform: scale(1.1);
+}
+
+/* Secciones */
+.seccion {
+  display: none;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.seccion.activa {
+  display: block;
+}
+
+/* Botones */
+button {
+  background: #00ffff;
+  border: none;
+  padding: 12px 20px;
+  font-size: 16px;
+  margin-top: 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #0099cc;
+  transform: scale(1.05);
+}
+
+/* Tarjetas */
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #1b1b3a;
+  border-radius: 10px;
+  width: 220px;
+  padding: 15px;
+  transition: 0.3s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.card h4 {
+  margin-top: 10px;
+  color: #00ffff;
+}
+
+/* Noticias */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+ul li {
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+/* Formulario */
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 400px;
+  margin: auto;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+textarea {
+  height: 100px;
+}
+
+footer {
+  background: #111133;
+  text-align: center;
+  padding: 15px;
+  font-size: 14px;
+  color: #aaa;
+}
+
+// Cambiar de sección al hacer clic
+function mostrarSeccion(id) {
+  document.querySelectorAll('.seccion').forEach(sec => sec.classList.remove('activa'));
+  document.getElementById(id).classList.add('activa');
+}
+
+// Botón “Explorar juegos”
+const btnExplorar = document.getElementById("explorar");
+btnExplorar.addEventListener("click", () => {
+  mostrarSeccion('juegos');
+});
+
+// Simulación de envío de formulario
+function enviarFormulario(event) {
+  event.preventDefault();
+  alert("✅ Tu mensaje ha sido enviado con éxito. ¡Gracias por contactarnos!");
+}
+
